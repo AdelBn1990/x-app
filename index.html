@@ -80,8 +80,8 @@
     
     <label>النموذج:</label>
     <select id="modelSelect">
-      <option value="gemini-2.5-flash">Gemini 2.5 Flash (سريع وحدود مجانية عالية)</option>
-      <option value="gemini-2.5-pro">Gemini 2.5 Pro (أعمق في التحليل)</option>
+      <option value="gemini-3.8-flash">Gemini 3.8 Flash (سريع وحدود مجانية عالية)</option>
+      <option value="gemini-3.8-pro">Gemini 3.8 Pro (أعمق في التحليل)</option>
     </select>
 
     <button class="btn-primary" onclick="saveSettings()">حفظ الإعدادات</button>
@@ -141,7 +141,11 @@
 
     window.onload = () => {
       const savedKey = localStorage.getItem('gemini_api_key');
-      const savedModel = localStorage.getItem('gemini_model') || 'gemini-2.5-flash';
+      let savedModel = localStorage.getItem('gemini_model') || 'gemini-3.8-flash';
+      if (savedModel.includes('2.5')) {
+        savedModel = 'gemini-3.8-flash';
+        localStorage.setItem('gemini_model', savedModel);
+      }
       document.getElementById('modelSelect').value = savedModel;
       if (savedKey) {
         document.getElementById('apiKeyInput').value = savedKey;
@@ -172,7 +176,8 @@
 
     async function generate() {
       const apiKey = localStorage.getItem('gemini_api_key');
-      const model = localStorage.getItem('gemini_model') || 'gemini-2.5-flash';
+      let model = localStorage.getItem('gemini_model') || 'gemini-3.8-flash';
+      if (model.includes('2.5')) model = 'gemini-3.8-flash';
       const text = document.getElementById('userInput').value.trim();
 
       if (!apiKey) {
